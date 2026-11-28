@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Зайчики по кругу</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            background: #0c0c0c;
+        }
+
+        .scene {
+            width: min(80vmin, 470px);
+            aspect-ratio: 1;
+        }
+
+        .orbit {
+            position: relative;
+            height: 100%;
+            animation: orbit 5s linear infinite paused;
+        }
+
+        .position {
+            position: absolute;
+            inset: 12%;
+            transform: rotate(var(--angle));
+        }
+
+        .position:nth-child(1) { --angle: 0deg; }
+        .position:nth-child(2) { --angle: 72deg; }
+        .position:nth-child(3) { --angle: 144deg; }
+        .position:nth-child(4) { --angle: 216deg; }
+        .position:nth-child(5) { --angle: 288deg; }
+
+        .bunny {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 55%;
+            aspect-ratio: 3 / 2;
+            transform: translate(-50%, -50%);
+            background: url("bunny-images/bunny-000.svg") center / contain no-repeat;
+            animation: jump 1s step-end infinite paused;
+        }
+
+        .scene:hover .orbit,
+        .scene:hover .bunny,
+        .scene:focus-visible .orbit,
+        .scene:focus-visible .bunny {
+            animation-play-state: running;
+        }
+
+        @keyframes orbit {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(-360deg); }
+        }
+
+
+        @keyframes jump {
+            0% { background-image: url("bunny-images/bunny-000.svg"); }
+            10% { background-image: url("bunny-images/bunny-010.svg"); }
+            20% { background-image: url("bunny-images/bunny-020.svg"); }
+            30% { background-image: url("bunny-images/bunny-030.svg"); }
+            40% { background-image: url("bunny-images/bunny-040.svg"); }
+            50% { background-image: url("bunny-images/bunny-050.svg"); }
+            60% { background-image: url("bunny-images/bunny-060.svg"); }
+            70% { background-image: url("bunny-images/bunny-070.svg"); }
+            80% { background-image: url("bunny-images/bunny-080.svg"); }
+            90% { background-image: url("bunny-images/bunny-090.svg"); }
+            100% { background-image: url("bunny-images/bunny-100.svg"); }
+        }
+    </style>
+</head>
+<body>
+    <main class="scene" tabindex="0" aria-label="Пять зайчиков. Наведите курсор или перейдите к сцене клавишей Tab, чтобы запустить анимацию.">
+        <div class="orbit" aria-hidden="true">
+            <div class="position"><div class="bunny"></div></div>
+            <div class="position"><div class="bunny"></div></div>
+            <div class="position"><div class="bunny"></div></div>
+            <div class="position"><div class="bunny"></div></div>
+            <div class="position"><div class="bunny"></div></div>
+        </div>
+    </main>
+</body>
+</html>
